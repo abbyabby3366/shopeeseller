@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ShopeeSeller</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            min-height: 100vh;
+        }
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h1 {
+            color: #ee4d2d;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: #ee4d2d;
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #ee4d2d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #d73211;
+        }
+        .error {
+            color: #ff4d4f;
+            font-size: 14px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .dashboard {
+            display: none;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 250px;
+            background: #001529;
+            color: white;
+            padding: 20px 0;
+        }
+        .sidebar-header {
+            padding: 0 24px 24px;
+            border-bottom: 1px solid #333;
+            margin-bottom: 24px;
+        }
+        .sidebar-header h2 {
+            color: #ee4d2d;
+            font-size: 20px;
+        }
+        .sidebar-menu {
+            list-style: none;
+        }
+        .sidebar-menu li {
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .sidebar-menu li:hover, .sidebar-menu li.active {
+            background: #1890ff;
+        }
+        .main-content {
+            margin-left: 250px;
+            padding: 24px;
+        }
+        .header {
+            background: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            font-size: 20px;
+            color: #333;
+        }
+        .logout-btn {
+            padding: 8px 16px;
+            background: #ee4d2d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .stat-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+        }
+        .stat-card.orange .value { color: #ee4d2d; }
+        .stat-card.green .value { color: #52c41a; }
+        .stat-card.blue .value { color: #1890ff; }
+        .table-container {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .table-header h2 {
+            font-size: 18px;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        th {
+            background: #fafafa;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+        td {
+            font-size: 14px;
+            color: #666;
+        }
+        tr:hover {
+            background: #fafafa;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-en { background: #e6f7ff; color: #1890ff; }
+        .badge-zh { background: #f6ffed; color: #52c41a; }
+        .view-btn {
+            padding: 6px 12px;
+            background: #1890ff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 24px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .modal-header h3 {
+            font-size: 18px;
+            color: #333;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        .modal-body img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-top: 16px;
+            border: 1px solid #ddd;
+        }
+        .modal-body p {
+            margin: 8px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .modal-body strong {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-header">
+            <h1>ShopeeSeller Admin</h1>
+            <p>Sign in to manage submissions</p>
+        </div>
+        <div class="error" id="loginError"></div>
+        <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+        </div>
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+        </div>
+        <button class="btn" onclick="login()">Sign In</button>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>ShopeeSeller</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="active">📊 Dashboard</li>
+                <li>📋 All Submissions</li>
+                <li>⚙️ Settings</li>
+            </ul>
+        </div>
+        <div class="main-content">
+            <div class="header">
+                <h1>Admin Dashboard</h1>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card orange">
+                    <h3>Total Submissions</h3>
+                    <div class="value" id="totalCount">0</div>
+                </div>
+                <div class="stat-card green">
+                    <h3>Today's Submissions</h3>
+                    <div class="value" id="todayCount">0</div>
+                </div>
+                <div class="stat-card blue">
+                    <h3>Logged In As</h3>
+                    <div class="value" style="font-size: 20px;" id="userName">admin</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <div class="table-header">
+                    <h2>Recent Submissions</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Shop Name</th>
+                            <th>Company</th>
+                            <th>SSM Number</th>
+                            <th>Language</th>
+                            <th>Submitted</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsTable">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- View Modal -->
+    <div class="modal" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Submission Details</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://www.shopeeseller.online/api/admin';
+        let token = localStorage.getItem('adminToken');
+
+        // Check if already logged in
+        if (token) {
+            showDashboard();
+        }
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorDiv = document.getElementById('loginError');
+
+            try {
+                const response = await fetch(`${API_URL}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    token = data.token;
+                    localStorage.setItem('adminToken', token);
+                    errorDiv.textContent = '';
+                    showDashboard();
+                } else {
+                    errorDiv.textContent = 'Invalid username or password';
+                }
+            } catch (error) {
+                errorDiv.textContent = 'Login failed. Please try again.';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('adminToken');
+            token = null;
+            location.reload();
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadStats();
+            loadSubmissions();
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_URL}/stats`, {
+                    headers: { 'Authorization': token }
+                });
+                const data = await response.json();
+                document.getElementById('totalCount').textContent = data.total;
+                document.getElementById('todayCount').textContent = data.today;
+                document.getElementById('userName').textContent = data.username;
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+
+        async function loadSubmissions() {
+            try {
+                const response = await fetch(`${API_URL}/submissions`, {
+                    headers: { 'Authorization': token }
+                });
+                const submissions = await response.json();
+                const tbody = document.getElementById('submissionsTable');
+                tbody.innerHTML = '';
+
+                submissions.forEach(sub => {
+                    const date = new Date(sub.submittedAt).toLocaleString('en-MY');
+                    const langBadge = sub.language === 'en' ? 
+                        '<span class="badge badge-en">EN</span>' : 
+                        '<span class="badge badge-zh">中文</span>';
+                    
+                    const row = `
+                        <tr>
+                            <td>${sub.shopName}</td>
+                            <td>${sub.companyName || '-'}</td>
+                            <td>${sub.ssmNumber}</td>
+                            <td>${langBadge}</td>
+                            <td>${date}</td>
+                            <td><button class="view-btn" onclick="viewSubmission('${sub.id}')">View</button></td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            } catch (error) {
+                console.error('Failed to load submissions:', error);
+            }
+        }
+
+        async function viewSubmission(id) {
+            try {
+                const response = await fetch(`${API_URL}/submissions`, {
+                    headers: { 'Authorization': token }
+                });
+                const submissions = await response.json();
+                const sub = submissions.find(s => s.id === id || s._id === id);
+
+                if (sub) {
+                    const date = new Date(sub.submittedAt).toLocaleString('en-MY');
+                    const modalBody = document.getElementById('modalBody');
+                    modalBody.innerHTML = `
+                        <p><strong>Shop Name:</strong> ${sub.shopName}</p>
+                        <p><strong>Company Name:</strong> ${sub.companyName || 'N/A'}</p>
+                        <p><strong>SSM Number:</strong> ${sub.ssmNumber}</p>
+                        <p><strong>Language:</strong> ${sub.language === 'en' ? 'English' : '中文'}</p>
+                        <p><strong>Submitted:</strong> ${date}</p>
+                        <hr style="margin: 16px 0; border: none; border-top: 1px solid #eee;">
+                        <p><strong>IC Front:</strong></p>
+                        <img src="${sub.icFront}" alt="IC Front">
+                        <p><strong>IC Back:</strong></p>
+                        <img src="${sub.icBack}" alt="IC Back">
+                    `;
+                    document.getElementById('viewModal').style.display = 'flex';
+                }
+            } catch (error) {
+                console.error('Failed to view submission:', error);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('viewModal').style.display = 'none';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('viewModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
