@@ -289,7 +289,7 @@
             width: 28px;
             height: 28px;
         }
-        /* Face Scan Styles */
+        /* Photo Check Styles */
         .face-scan-container {
             text-align: center;
         }
@@ -420,11 +420,11 @@
             </div>
             <div class="step" id="step3">
                 <div class="step-circle">3</div>
-                <div class="step-label" data-en="Verify" data-zh="验证">Verify</div>
+                <div class="step-label" data-en="Confirm" data-zh="确认">Confirm</div>
             </div>
             <div class="step" id="step4">
                 <div class="step-circle">4</div>
-                <div class="step-label" data-en="Face Scan" data-zh="人脸验证">Face Scan</div>
+                <div class="step-label" data-en="Photo Check" data-zh="照片确认">Photo Check</div>
             </div>
         </div>
 
@@ -454,7 +454,7 @@
 
         <!-- Step 3: IC Upload -->
         <div id="form-step3" class="hidden">
-            <h2 style="margin-bottom: 24px; color: #333; font-size: 20px;" data-en="Identity Verification" data-zh="身份验证">Identity Verification</h2>
+            <h2 style="margin-bottom: 24px; color: #333; font-size: 20px;" data-en="Personal Information" data-zh="个人资料">Personal Information</h2>
             
             <div class="form-group">
                 <label data-en="IC Front (MyKad) *" data-zh="身份证正面 (MyKad) *">IC Front (MyKad) *</label>
@@ -485,7 +485,7 @@
 
         <!-- Step 4: Face Scan -->
         <div id="form-step4" class="hidden">
-            <h2 style="margin-bottom: 24px; color: #333; font-size: 20px;" data-en="Face Verification" data-zh="人脸验证">Face Verification</h2>
+            <h2 style="margin-bottom: 24px; color: #333; font-size: 20px;" data-en="Photo Confirmation" data-zh="照片确认">Photo Confirmation</h2>
             
             <div class="face-scan-container">
                 <svg class="face-icon" viewBox="0 0 24 24">
@@ -508,7 +508,7 @@
                 <div class="countdown" id="countdown">5</div>
                 <p class="scan-status" id="scanStatus" data-en="Starting scan..." data-zh="开始扫描...">Starting scan...</p>
                 
-                <button class="btn" id="startScanBtn" onclick="startFaceScan()" data-en="Start Face Scan" data-zh="开始人脸扫描">Start Face Scan</button>
+                <button class="btn" id="startScanBtn" onclick="startFaceScan()" data-en="Take Photo" data-zh="拍照">Take Photo</button>
             </div>
         </div>
 
@@ -563,7 +563,7 @@
     </div>
 
     <div class="footer">
-        © 2024 Shopee Mall. All rights reserved. | <span data-en="Official Seller Registration Portal" data-zh="官方卖家注册门户">Official Seller Registration Portal</span>
+        © 2024 Shopee Mall. All rights reserved. | <span data-en="Seller Registration Portal" data-zh="卖家注册门户">Seller Registration Portal</span>
     </div>
 
     <script>
