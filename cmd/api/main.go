@@ -101,14 +101,14 @@ func initDefaultAdmin(ctx context.Context) {
 	adminCollection := db.Collection("admins")
 	count, _ := adminCollection.CountDocuments(ctx, bson.M{"username": "admin"})
 	if count == 0 {
-		hashedPassword, _ := bcrypt.GenerateFromPassword([]byte("admin123"), bcrypt.DefaultCost)
+		hashedPassword, _ := bcrypt.GenerateFromPassword([]byte("changeme123"), bcrypt.DefaultCost)
 		admin := AdminUser{
 			Username: "admin",
 			Password: string(hashedPassword),
 			Created:  time.Now(),
 		}
 		adminCollection.InsertOne(ctx, admin)
-		log.Println("Default admin created: admin / admin123")
+		log.Println("Default admin created: admin / changeme123 (please change after first login)")
 	}
 }
 
